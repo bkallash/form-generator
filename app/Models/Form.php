@@ -47,7 +47,7 @@ class Form extends Model
 
     public static function clearDashboardCaches(int $userId): void
     {
-        Cache::forget("dashboard_overview_{$userId}");
+        Cache::forget("dashboard_overview_metrics_{$userId}");
         Cache::forget("user_anomaly_alerts_{$userId}");
     }
 

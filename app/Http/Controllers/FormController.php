@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Middleware\SecurePublicFormSubmission;
 use App\Models\Form;
 use App\Models\Submission;
 use App\Models\FormDraft;
@@ -34,7 +35,7 @@ class FormController extends Controller
         $form->is_active = true;
         $form->save();
 
-        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->query('page', 1)]);
+        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->input('page', 1)]);
     }
 
     public function deactivate(Request $request, Form $form): RedirectResponse
@@ -44,7 +45,7 @@ class FormController extends Controller
         $form->is_active = false;
         $form->save();
 
-        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->query('page', 1)]);
+        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->input('page', 1)]);
     }
 
     public function destroy(Request $request, Form $form): RedirectResponse
@@ -53,7 +54,7 @@ class FormController extends Controller
 
         $form->delete();
 
-        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->query('page', 1)]);
+        return redirect()->route('dashboard', ['view' => 'forms', 'page' => $request->input('page', 1)]);
     }
 
     // ── Public form ───────────────────────────────────────────────────────
@@ -295,9 +296,13 @@ class FormController extends Controller
         ]);
     }
 
-    public function offlineSync(Request $request, string $slug): JsonResponse
+    public function offlineSync(Request $request, string $slug, SecurePublicFormSubmission $guard): JsonResponse
     {
         $form = Form::where('slug', $slug)->where('is_active', true)->firstOrFail();
+
+        // 503, not 4xx: service workers delete the visitor's saved answers on a 4xx, and ones
+        // installed before this check existed don't send _hp_time yet.
+        abort_unless($guard->passesHoneypot($request, null), 503);
 
         $payload = array_merge(
             $request->input('fields', []),

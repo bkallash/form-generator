@@ -3,10 +3,10 @@
 @section('title', 'Sign Up - Form Generator')
 
 @section('content')
-    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 sm:py-12">
         <div class="w-full max-w-md">
             <!-- Title -->
-            <div class="text-center mb-12">
+            <div class="text-center mb-8 sm:mb-12">
                 <h1 class="text-4xl font-light tracking-tight mb-3">
                     Create your <strong class="font-semibold">account</strong>
                 </h1>
@@ -20,7 +20,7 @@
 
             <!-- Form Card -->
             <div
-                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 transition-colors duration-300">
                 <form method="POST" action="{{ route('register') }}" class="space-y-6">
                     @csrf
 
@@ -60,8 +60,8 @@
                     <!-- Terms and Conditions -->
                     <div class="flex items-start">
                         <input id="terms" name="terms" type="checkbox" required
-                            class="w-4 h-4 mt-1 border-neutral-300 dark:border-neutral-700 rounded focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100" />
-                        <label for="terms" class="ml-2 text-sm text-center text-neutral-600 dark:text-neutral-400">
+                            class="w-4 h-4 mt-1 shrink-0 border-neutral-300 dark:border-neutral-700 rounded focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100" />
+                        <label for="terms" class="ml-2 text-sm text-neutral-600 dark:text-neutral-400">
                             I agree to the <a href="{{ route('terms') }}" target="_blank" rel="noopener"
                                 class="font-medium hover:underline transition">Terms of Service</a> and
                             <a href="{{ route('privacy') }}" target="_blank" rel="noopener"

@@ -296,6 +296,11 @@ function getNextNumber(slug) {
     });
 }
 
+// Signed render time of the form; the server's bot check needs it on every submission
+function getHpTime() {
+    return currentForm.querySelector('[name="_hp_time"]').value;
+}
+
 // Save a new submission with pre-merged fields (for offline submissions)
 async function saveSubmissionWithFields(slug, fields) {
     const num = await getNextNumber(slug);
@@ -303,6 +308,7 @@ async function saveSubmissionWithFields(slug, fields) {
         slug,
         number: num,
         fields,
+        hpTime: getHpTime(),
         savedAt: new Date().toISOString(),
         status: 'queued',
         retries: 0,
@@ -329,6 +335,7 @@ function updateSubmissionWithFields(id, newFields) {
             const data = getReq.result;
             if (data) {
                 data.fields = { ...data.fields, ...newFields };
+                data.hpTime = getHpTime();
                 data.savedAt = new Date().toISOString();
                 data.status = 'queued';
                 const putReq = store.put(data);
@@ -567,16 +574,18 @@ function createSubmissionBox(entry) {
             </span>
             <span class="text-[10px] text-neutral-400 dark:text-neutral-500">${dateFormatted}</span>
         </div>
-        <p class="text-xs font-light text-neutral-600 dark:text-neutral-400 truncate pr-6">${previewText}</p>
+        <p class="text-xs font-light text-neutral-600 dark:text-neutral-400 truncate pr-6" data-preview></p>
         
         ${entry.status !== 'syncing' ? `
-            <button class="delete-box-btn absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 transition-opacity" title="Delete offline draft">
+            <button class="delete-box-btn absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity" title="Delete offline draft">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                 </svg>
             </button>
         ` : ''}
     `;
+
+    box.querySelector('[data-preview]').textContent = previewText;
 
     box.addEventListener('click', (e) => {
         if (e.target.closest('.delete-box-btn')) return;
@@ -704,6 +713,8 @@ export async function syncAll() {
 
             try {
                 const formData = new FormData();
+                formData.append('_hp_time', getHpTime());
+                formData.append('_hp_website', currentForm.querySelector('[name="_hp_website"]').value);
                 for (const [key, value] of Object.entries(entry.fields)) {
                     if (Array.isArray(value)) {
                         value.forEach(v => formData.append(`fields[${key}][]`, v));
@@ -784,7 +795,7 @@ export function showToast(message, type = 'success') {
     if (!toast) return;
 
     toast.textContent = message;
-    toast.className = `fixed bottom-6 right-6 z-9999 px-5 py-3 shadow-xl rounded text-sm text-white transition-all duration-300 transform translate-y-20 opacity-0 ${
+    toast.className = `fixed bottom-6 right-6 max-sm:left-6 z-9999 px-5 py-3 shadow-xl rounded text-sm text-white transition-all duration-300 transform translate-y-20 opacity-0 ${
         type === 'amber' ? 'bg-amber-500' : 'bg-neutral-900 dark:bg-neutral-100 dark:text-neutral-900'
     }`;
 
@@ -942,11 +953,13 @@ export function evaluateFormLogic() {
             const isActive = pageIdx === window.currentPageIdx;
 
             dot.className = "step-dot w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-semibold transition-all duration-300";
-            title.className = "step-title text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300";
+            title.className = "step-title max-sm:hidden text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300";
 
             if (isActive) {
                 dot.classList.add('border-neutral-900', 'bg-neutral-900', 'text-white', 'dark:border-neutral-100', 'dark:bg-neutral-100', 'dark:text-neutral-900', 'shadow-sm', 'scale-110');
                 title.classList.add('text-neutral-900', 'dark:text-neutral-100');
+                // Long forms: keep the current step visible when the dots scroll sideways on phones
+                stepsContainer.parentElement.scrollLeft = wrapper.offsetLeft - 100;
                 dot.innerHTML = stepIdx + 1;
             } else if (isCompleted) {
                 dot.classList.add('border-neutral-900', 'bg-neutral-900', 'text-white', 'dark:border-neutral-100', 'dark:bg-neutral-100', 'dark:text-neutral-900');

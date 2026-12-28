@@ -1,6 +1,6 @@
 {{-- KPI summary cards --}}
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6">
+    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6">
         <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
             In Period
         </p>
@@ -8,7 +8,7 @@
         <p class="text-xs text-neutral-400 mt-1">last {{ $range }} days</p>
     </div>
 
-    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6">
+    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6">
         <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
             This Week
         </p>
@@ -22,7 +22,7 @@
         @endif
     </div>
 
-    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6">
+    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6">
         <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
             This Month
         </p>
@@ -30,7 +30,7 @@
         <p class="text-xs text-neutral-400 mt-1">{{ now()->format('F') }}</p>
     </div>
 
-    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6">
+    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6">
         <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
             All Time
         </p>

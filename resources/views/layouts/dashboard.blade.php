@@ -35,13 +35,18 @@
 <body
     class="font-sans antialiased bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
 
-    <div class="flex h-screen overflow-hidden">
+    <div class="flex h-dvh overflow-hidden" x-data="{ nav: false }" @keydown.escape.window="nav = false">
         @unless (trim($__env->yieldContent('hide-chrome')))
-            <!-- Left Sidebar -->
-            <aside
-                class="w-64 bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800 flex flex-col">
+            <!-- Mobile drawer backdrop -->
+            <div x-show="nav" x-cloak x-transition.opacity @click="nav = false"
+                class="lg:hidden fixed inset-0 z-40 bg-black/50 dark:bg-black/70"></div>
+
+            <!-- Left Sidebar (off-canvas drawer below lg) -->
+            <aside id="sidebar" x-trap="nav"
+                class="max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:z-50 max-lg:transition-[translate,visibility] max-lg:duration-200 max-lg:-translate-x-full max-lg:invisible w-64 shrink-0 bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800 flex flex-col"
+                :class="{ 'max-lg:-translate-x-full': !nav, 'max-lg:invisible': !nav }">
                 <!-- Logo -->
-                <div class="h-20 flex items-center px-6 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="h-16 lg:h-20 shrink-0 flex items-center px-6 border-b border-neutral-200 dark:border-neutral-800">
                     <a href="/" class="text-lg font-semibold tracking-tight">FORM / GENERATOR</a>
                 </div>
 
@@ -121,14 +126,22 @@
         @endunless
 
         <!-- Main Content Area -->
-        <div class="flex-1 flex flex-col overflow-hidden">
+        <div class="flex-1 min-w-0 flex flex-col overflow-hidden">
             @unless (trim($__env->yieldContent('hide-chrome')))
                 <!-- Top Header -->
                 <header
-                    class="h-20 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
-                    <div class="h-full px-6 flex items-center justify-between">
-                        <div>
-                            <h1 class="text-2xl font-light tracking-tight">
+                    class="h-16 lg:h-20 shrink-0 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
+                    <div class="h-full px-4 sm:px-6 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <button type="button" @click="nav = true" :aria-expanded="nav" aria-controls="sidebar"
+                                class="lg:hidden p-2 rounded border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-200"
+                                aria-label="Open menu">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 6h16M4 12h16M4 18h16" />
+                                </svg>
+                            </button>
+                            <h1 class="text-xl sm:text-2xl font-light tracking-tight">
                                 {{ ucfirst(request('view', 'dashboard')) }}
                             </h1>
                         </div>
@@ -157,7 +170,8 @@
             @endunless
 
             <!-- Main Content -->
-            <main class="flex-1 overflow-y-auto p-6">
+            <main
+                class="flex-1 min-h-0 overflow-y-auto {{ trim($__env->yieldContent('hide-chrome')) ? '' : 'p-4 sm:p-6' }}">
                 @yield('dashboard-content')
             </main>
         </div>

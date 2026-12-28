@@ -264,7 +264,8 @@ async function syncSubmissions() {
     }
 
     const submissions = await getQueuedSubmissions(db);
-    const pending = submissions.filter((s) => s.status !== 'synced');
+    // Entries saved before hpTime existed can't pass the bot check here; the open page syncs those.
+    const pending = submissions.filter((s) => s.status !== 'synced' && s.hpTime);
 
     if (pending.length === 0) return;
 
@@ -273,6 +274,7 @@ async function syncSubmissions() {
             await updateSubmissionStatus(db, submission.id, 'syncing', submission.retries || 0);
 
             const formData = new FormData();
+            formData.append('_hp_time', submission.hpTime);
             for (const [key, value] of Object.entries(submission.fields)) {
                 if (Array.isArray(value)) {
                     value.forEach(v => formData.append(`fields[${key}][]`, v));
@@ -304,8 +306,8 @@ async function syncSubmissions() {
                         number: submission.number,
                     });
                 }
-            } else if (response.status >= 400 && response.status < 500) {
-                // Validation / bad-request — remove it so it doesn't block the queue
+            } else if (response.status >= 400 && response.status < 500 && response.status !== 429) {
+                // Validation / bad-request — remove it so it doesn't block the queue (429 is retried)
                 await deleteSubmissionFromDb(db, submission.id);
 
                 const clients = await self.clients.matchAll({ includeUncontrolled: true });

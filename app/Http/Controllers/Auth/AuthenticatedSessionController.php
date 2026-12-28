@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -29,11 +30,30 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        // Second limit has no IP, so rotating addresses doesn't allow unlimited guesses
+        $email = md5(mb_strtolower($request->input('email')));
+        $limits = [
+            "login:{$email}|" . $request->header('X-Real-IP', $request->ip()) => 5,
+            "login:{$email}" => 30,
+        ];
+
+        foreach ($limits as $key => $maxAttempts) {
+            if (RateLimiter::tooManyAttempts($key, $maxAttempts)) {
+                throw ValidationException::withMessages([
+                    'email' => __('auth.throttle', ['seconds' => RateLimiter::availableIn($key)]),
+                ]);
+            }
+        }
+
         if (!Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
+            array_map(RateLimiter::hit(...), array_keys($limits));
+
             throw ValidationException::withMessages([
                 'email' => __('The provided credentials do not match our records.'),
             ]);
         }
+
+        array_map(RateLimiter::clear(...), array_keys($limits));
 
         if (!Auth::user()->hasVerifiedEmail()) {
             return redirect()->route('verification.notice')

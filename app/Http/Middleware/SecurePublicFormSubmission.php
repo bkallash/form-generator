@@ -121,7 +121,8 @@ class SecurePublicFormSubmission
         return null;
     }
 
-    protected function passesHoneypot(Request $request): bool
+    /** Offline submissions may sync days after the form was rendered, so they pass a null $maxAge. */
+    public function passesHoneypot(Request $request, ?int $maxAge = 7200): bool
     {
         if ($request->filled('_hp_website')) {
             return false;
@@ -142,7 +143,7 @@ class SecurePublicFormSubmission
         $elapsedSeconds = now()->timestamp - $renderedAt;
 
         // Treat too-fast submissions and stale forms as suspicious.
-        return $elapsedSeconds >= 2 && $elapsedSeconds <= 7200;
+        return $elapsedSeconds >= 2 && ($maxAge === null || $elapsedSeconds <= $maxAge);
     }
 
     protected function decryptTimestamp(string $encryptedTimestamp): ?int
