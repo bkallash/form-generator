@@ -88,9 +88,9 @@
                 </div>
                 <div
                     class="p-8 md:p-12 md:border-r max-md:border-b max-md:last:border-b-0 border-neutral-200 dark:border-neutral-800 md:last:border-r-0">
-                    <h3 class="text-lg font-semibold mb-4">Custom Branding</h3>
+                    <h3 class="text-lg font-semibold mb-4">AI Form Builder</h3>
                     <p class="text-neutral-600 dark:text-neutral-400 text-[15px] leading-relaxed font-light">
-                        Your forms, your style. Add your logo, colors, and custom domain.
+                        Describe the form you need and let AI build it. Then adjust anything by hand.
                     </p>
                 </div>
                 <div
@@ -102,9 +102,9 @@
                 </div>
                 <div
                     class="p-8 md:p-12 md:border-r max-md:border-b max-md:last:border-b-0 border-neutral-200 dark:border-neutral-800 md:last:border-r-0">
-                    <h3 class="text-lg font-semibold mb-4">Always Available</h3>
+                    <h3 class="text-lg font-semibold mb-4">Works Offline</h3>
                     <p class="text-neutral-600 dark:text-neutral-400 text-[15px] leading-relaxed font-light">
-                        99.9% uptime guarantee. Your forms work when you need them to.
+                        Lost connection? Answers are saved on the device and sent when it comes back.
                     </p>
                 </div>
             </div>

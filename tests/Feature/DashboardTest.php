@@ -163,3 +163,34 @@ it('renders the mobile navigation on the dashboard and the form builder', functi
         ->assertDontSee('aria-controls="sidebar"', false)
         ->assertSee('Form (2)');
 });
+
+it('returns to the same filtered page after deleting a submission or updating a form', function () {
+    $user = User::factory()->create();
+    foreach (range(1, 11) as $i) {
+        $form = Form::create(['user_id' => $user->id, 'title' => "F{$i}", 'slug' => "f{$i}", 'schema' => ['pages' => []]]);
+    }
+    foreach (range(1, 17) as $ignored) {
+        Submission::create(['form_id' => $form->id, 'content' => ['a' => 'needle'], 'ip_address' => '127.0.0.1']);
+    }
+    $this->actingAs($user);
+    $list = ['view' => 'submissions', 'sform' => $form->id, 'ssearch' => 'needle', 'spage' => 2];
+    $deleteFirst = fn () => $this->delete($this->get(route('dashboard', $list))->viewData('submissionRows')->first()['deleteUrl']);
+
+    $deleteFirst()->assertRedirect(route('dashboard', $list));
+    $deleteFirst();
+    // Page 2 is now empty: fall back to page 1, still filtered
+    $this->get(route('dashboard', $list))->assertRedirect(route('dashboard', ['view' => 'submissions', 'sform' => $form->id, 'ssearch' => 'needle', 'spage' => 1]));
+
+    $this->patch(route('forms.deactivate', $form), ['page' => 2])
+        ->assertRedirect(route('dashboard', ['view' => 'forms', 'page' => 2]));
+});
+
+it('refreshes dashboard totals as soon as a submission arrives', function () {
+    $user = User::factory()->create();
+    $form = Form::create(['user_id' => $user->id, 'title' => 'F', 'slug' => 'f', 'schema' => ['pages' => []]]);
+    $this->actingAs($user)->get('/dashboard')->assertViewHas('totalSubmissions', 0);
+
+    Submission::create(['form_id' => $form->id, 'content' => [], 'ip_address' => '127.0.0.1']);
+
+    $this->get('/dashboard')->assertViewHas('totalSubmissions', 1);
+});

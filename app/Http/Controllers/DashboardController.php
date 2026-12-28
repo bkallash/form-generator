@@ -10,6 +10,7 @@ use App\Jobs\GenerateIntelligenceDataJob;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
@@ -27,7 +28,7 @@ class DashboardController extends Controller
     /**
      * Display the dashboard view and dispatch to specific helper methods based on the current active view.
      */
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
         $user = $request->user();
         $requestedView = (string) $request->query('view', 'dashboard');
@@ -39,6 +40,12 @@ class DashboardController extends Controller
             'dashboard'   => $this->getOverviewData($user),
             default       => [],
         };
+
+        // Deleting the last row of a page leaves it empty, which would read as "nothing here yet"
+        $list = $data['forms'] ?? $data['submissions'] ?? null;
+        if ($list?->isEmpty() && $list->currentPage() > 1) {
+            return redirect($list->url(1));
+        }
 
         return view('dashboard', array_merge([
             'user' => $user,
@@ -251,6 +258,8 @@ class DashboardController extends Controller
     private function buildSubmissionRow(Submission $submission): array
     {
         $form = $submission->form;
+        // Carries the list's filters and page through the delete, back to the same view
+        $deleteUrl = route('submissions.destroy', ['submission' => $submission->id] + request()->only(['sform', 'ssearch', 'spage']));
         $fields = $form->getFields();
         $content = $submission->content ?? [];
         $previewItems = [];
@@ -340,7 +349,7 @@ class DashboardController extends Controller
             'fileInlineImages' => $fileInlineImages,
             'fileNames' => $fileNames,
             'aiMetadata' => $submission->ai_metadata,
-            'deleteUrl' => route('submissions.destroy', $submission->id),
+            'deleteUrl' => $deleteUrl,
         ];
 
         return [
@@ -355,7 +364,7 @@ class DashboardController extends Controller
             'firstImageFieldId' => $firstImageFieldId,
             'sentiment' => $this->resolveSubmissionSentiment($submission->ai_metadata['sentiment'] ?? null),
             'modalData' => $modalData,
-            'deleteUrl' => route('submissions.destroy', $submission->id),
+            'deleteUrl' => $deleteUrl,
         ];
     }
 

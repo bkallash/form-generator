@@ -296,6 +296,11 @@ function getNextNumber(slug) {
     });
 }
 
+// Signed render time of the form; the server's bot check needs it on every submission
+function getHpTime() {
+    return currentForm.querySelector('[name="_hp_time"]').value;
+}
+
 // Save a new submission with pre-merged fields (for offline submissions)
 async function saveSubmissionWithFields(slug, fields) {
     const num = await getNextNumber(slug);
@@ -303,6 +308,7 @@ async function saveSubmissionWithFields(slug, fields) {
         slug,
         number: num,
         fields,
+        hpTime: getHpTime(),
         savedAt: new Date().toISOString(),
         status: 'queued',
         retries: 0,
@@ -329,6 +335,7 @@ function updateSubmissionWithFields(id, newFields) {
             const data = getReq.result;
             if (data) {
                 data.fields = { ...data.fields, ...newFields };
+                data.hpTime = getHpTime();
                 data.savedAt = new Date().toISOString();
                 data.status = 'queued';
                 const putReq = store.put(data);
@@ -567,7 +574,7 @@ function createSubmissionBox(entry) {
             </span>
             <span class="text-[10px] text-neutral-400 dark:text-neutral-500">${dateFormatted}</span>
         </div>
-        <p class="text-xs font-light text-neutral-600 dark:text-neutral-400 truncate pr-6">${previewText}</p>
+        <p class="text-xs font-light text-neutral-600 dark:text-neutral-400 truncate pr-6" data-preview></p>
         
         ${entry.status !== 'syncing' ? `
             <button class="delete-box-btn absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded hover:bg-red-50 dark:hover:bg-red-950/20 text-neutral-400 hover:text-red-500 opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity" title="Delete offline draft">
@@ -577,6 +584,8 @@ function createSubmissionBox(entry) {
             </button>
         ` : ''}
     `;
+
+    box.querySelector('[data-preview]').textContent = previewText;
 
     box.addEventListener('click', (e) => {
         if (e.target.closest('.delete-box-btn')) return;
@@ -704,6 +713,8 @@ export async function syncAll() {
 
             try {
                 const formData = new FormData();
+                formData.append('_hp_time', getHpTime());
+                formData.append('_hp_website', currentForm.querySelector('[name="_hp_website"]').value);
                 for (const [key, value] of Object.entries(entry.fields)) {
                     if (Array.isArray(value)) {
                         value.forEach(v => formData.append(`fields[${key}][]`, v));

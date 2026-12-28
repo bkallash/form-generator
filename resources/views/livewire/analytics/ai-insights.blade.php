@@ -33,7 +33,7 @@
         @if ($aiInsights)
             <div
                 class="prose prose-neutral dark:prose-invert max-w-none text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-light space-y-4 wrap-break-word overflow-x-auto">
-                {!! \Illuminate\Support\Str::markdown($aiInsights) !!}
+                {!! \Illuminate\Support\Str::markdown($aiInsights, ['html_input' => 'strip', 'allow_unsafe_links' => false]) !!}
             </div>
         @else
             <div class="text-center py-8">

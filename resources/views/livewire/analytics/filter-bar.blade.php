@@ -23,7 +23,7 @@
             <div class="flex border border-neutral-200 dark:border-neutral-700">
                 @foreach (['7' => '7d', '30' => '30d', '90' => '90d'] as $val => $label)
                     <button wire:click="$set('range', '{{ $val }}')" type="button"
-                        class="px-3 py-1.5 max-sm:py-2.5 text-xs font-medium {{ $range === $val ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800' }}">
+                        class="px-3 py-1.5 max-sm:py-2.5 text-xs font-medium {{ $range === (string) $val ? 'bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900' : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800' }}">
                         {{ $label }}
                     </button>
                 @endforeach

@@ -75,7 +75,7 @@
             <!-- Support Link -->
             <div class="text-center">
                 <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">
-                    Need help? <a href="#" class="font-medium hover:underline transition">Contact support</a>
+                    Need help? <a href="mailto:support@formgenerator.me" class="font-medium hover:underline transition">Contact support</a>
                 </p>
             </div>
         </div>

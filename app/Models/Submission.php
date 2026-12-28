@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Jobs\AnalyzeSubmissionSentiment;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
@@ -68,8 +67,7 @@ class Submission extends Model
             return;
         }
 
-        Cache::forget("dashboard_overview_{$userId}");
-        Cache::forget("user_anomaly_alerts_{$userId}");
+        Form::clearDashboardCaches((int) $userId);
     }
 
     protected function uploadedFilePaths(): array

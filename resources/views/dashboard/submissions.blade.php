@@ -220,15 +220,6 @@
                                             ">
                                             @csrf
                                             @method('DELETE')
-                                            @if (request('sform'))
-                                                <input type="hidden" name="sform" value="{{ request('sform') }}">
-                                            @endif
-                                            @if (request('ssearch'))
-                                                <input type="hidden" name="ssearch"
-                                                    value="{{ request('ssearch') }}">
-                                            @endif
-                                            <input type="hidden" name="spage"
-                                                value="{{ $submissions->currentPage() }}">
                                             <button type="submit"
                                                 class="inline-flex items-center justify-center w-8 h-8 border border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 hover:border-red-400 dark:hover:border-red-600 hover:text-red-500 dark:hover:text-red-400 transition-colors duration-200"
                                                 aria-label="Delete submission">
