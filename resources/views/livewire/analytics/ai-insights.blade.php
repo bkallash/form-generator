@@ -1,11 +1,11 @@
 {{-- AI-generated form insights card --}}
 @if ($selectedFormId)
     <div
-        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 mb-6 relative overflow-hidden">
+        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 mb-6 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500">
         </div>
 
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center justify-between gap-4 mb-4">
             <div class="flex items-center space-x-2">
                 <svg class="w-5 h-5 text-purple-600 dark:text-purple-400" fill="none" stroke="currentColor"
                     viewBox="0 0 24 24">
@@ -32,7 +32,7 @@
 
         @if ($aiInsights)
             <div
-                class="prose prose-neutral dark:prose-invert max-w-none text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-light space-y-4">
+                class="prose prose-neutral dark:prose-invert max-w-none text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed font-light space-y-4 wrap-break-word overflow-x-auto">
                 {!! \Illuminate\Support\Str::markdown($aiInsights) !!}
             </div>
         @else

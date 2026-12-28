@@ -1,5 +1,5 @@
 {{-- Shown when the selected form (or account) has zero submissions --}}
-<div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-12 text-center">
+<div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 sm:p-12 text-center">
     <svg class="w-16 h-16 mx-auto mb-4 text-neutral-300 dark:text-neutral-700" fill="none" stroke="currentColor"
         viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"

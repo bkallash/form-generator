@@ -29,6 +29,13 @@ html.dark {
     color-scheme: dark;
 }
 
+/* iOS Safari zooms the page when a focused field is under 16px */
+@media (pointer: coarse) {
+    :is(input, select, textarea):is(.text-sm, .text-xs) {
+        font-size: 1rem;
+    }
+}
+
 /* ─── Scrollbar ─────────────────────────────────────────────────────────────
    Thin, neutral-palette scrollbar applied globally.
    Webkit (Chrome / Edge / Safari) + Firefox covered.

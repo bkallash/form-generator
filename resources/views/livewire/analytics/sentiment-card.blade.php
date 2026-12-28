@@ -19,7 +19,7 @@
 @endphp
 
 <div wire:key="sentiment-card-{{ $selectedFormId }}-{{ $fieldId }}-{{ $range }}"
-    class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 flex flex-col justify-between"
+    class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 flex flex-col justify-between"
     data-sentiment-field="{{ $fieldId }}">
     <div>
         <h4 class="text-xs font-semibold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 mb-4 pb-2 border-b border-neutral-100 dark:border-neutral-900 truncate"

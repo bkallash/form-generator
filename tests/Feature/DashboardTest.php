@@ -140,3 +140,26 @@ it('dispatches background intelligence generation and handles polling endpoint',
             'status' => 'loading',
         ]);
 });
+
+it('renders the mobile navigation on the dashboard and the form builder', function () {
+    $user = User::factory()->create();
+    $form = Form::create([
+        'user_id' => $user->id,
+        'title' => 'Form C',
+        'slug' => 'form-c',
+        'schema' => ['pages' => [
+            ['title' => 'One', 'fields' => [['id' => 'field_1', 'type' => 'text', 'label' => 'A', 'required' => false]]],
+            ['title' => 'Two', 'fields' => [['id' => 'field_2', 'type' => 'text', 'label' => 'B', 'required' => false]]],
+        ]],
+    ]);
+
+    $this->actingAs($user)->get('/dashboard')
+        ->assertOk()
+        ->assertSee('aria-controls="sidebar"', false);
+
+    // The builder hides the dashboard chrome and shows panel tabs with the field count across pages
+    $this->actingAs($user)->get("/forms/{$form->id}/edit")
+        ->assertOk()
+        ->assertDontSee('aria-controls="sidebar"', false)
+        ->assertSee('Form (2)');
+});

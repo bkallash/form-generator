@@ -4,7 +4,7 @@
 
         {{-- ── Header ── --}}
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300">
 
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <h3 class="text-xl font-light tracking-tight">
@@ -80,7 +80,7 @@
         {{-- ── No submissions ── --}}
         @if ($submissions->isEmpty())
             <div
-                class="bg-white dark:bg-neutral-950 border border-t-0 border-neutral-200 dark:border-neutral-800 p-16 text-center transition-colors duration-300">
+                class="bg-white dark:bg-neutral-950 border border-t-0 border-neutral-200 dark:border-neutral-800 p-8 sm:p-16 text-center transition-colors duration-300">
                 <svg class="w-16 h-16 mx-auto mb-4 text-neutral-300 dark:text-neutral-700" fill="none"
                     stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -103,7 +103,7 @@
         @else
             {{-- Stats bar --}}
             <div
-                class="flex items-center justify-between border-x border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-6 py-2.5 transition-colors duration-300">
+                class="flex items-center justify-between border-x border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 px-4 sm:px-6 py-2.5 transition-colors duration-300">
                 <p class="text-xs text-neutral-500 dark:text-neutral-400">
                     <span class="font-medium text-neutral-900 dark:text-neutral-100">{{ $submissions->count() }}</span>
                     submission{{ $submissions->count() !== 1 ? 's' : '' }} on this page
@@ -124,7 +124,7 @@
                         class="bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800">
                         <tr>
                             <th
-                                class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                class="hidden md:table-cell px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
                                 Form</th>
                             <th
                                 class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
@@ -146,7 +146,7 @@
                                 @click="openModal(@js($row['modalData']))">
 
                                 {{-- Form name --}}
-                                <td class="px-4 py-4 text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                                <td class="hidden md:table-cell px-4 py-4 text-sm font-medium text-neutral-900 dark:text-neutral-100">
                                     <span class="line-clamp-1">{{ $row['formTitle'] }}</span>
                                 </td>
 
@@ -171,7 +171,7 @@
                                 </td>
 
                                 {{-- Preview --}}
-                                <td class="px-4 py-4 max-w-xs">
+                                <td class="px-4 py-4 max-w-0 w-full md:w-auto md:max-w-xs">
                                     @if ($row['firstImageUrl'])
                                         <a href="{{ route('submissions.files.download', ['submission' => $row['id'], 'fieldId' => $row['firstImageFieldId']]) }}" download="{{ $row['firstImageName'] ?? 'image' }}"
                                             class="inline-block mb-2" title="Download image" @click.stop>
@@ -263,7 +263,7 @@
              Modal – full submission detail
         ════════════════════════════════════════════ --}}
         <div x-show="modalOpen" x-cloak
-            class="fixed inset-0 z-50 flex items-start justify-center pt-16 px-4 pb-8 overflow-y-auto"
+            class="fixed inset-0 z-50 flex items-start justify-center pt-6 sm:pt-16 px-4 pb-8 overflow-y-auto"
             x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
             x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
             x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
@@ -281,7 +281,7 @@
                 x-transition:leave-end="opacity-0 translate-y-4 scale-95" @click.stop>
 
                 {{-- Modal header --}}
-                <div class="flex items-start justify-between p-6 border-b border-neutral-200 dark:border-neutral-800">
+                <div class="flex items-start justify-between p-4 sm:p-6 border-b border-neutral-200 dark:border-neutral-800">
                     <div>
                         <p
                             class="text-xs font-medium text-neutral-500 dark:text-neutral-400 uppercase tracking-wider mb-1">
@@ -318,7 +318,7 @@
                 </div>
 
                 {{-- Modal body – field values --}}
-                <div class="p-6 max-h-[60vh] overflow-y-auto">
+                <div class="p-4 sm:p-6 max-h-[60vh] wrap-anywhere overflow-y-auto">
                     <template x-if="selected.pages && selected.pages.length > 0">
                         <div class="space-y-6">
                             <template x-for="(page, pIdx) in selected.pages" :key="pIdx">
@@ -424,7 +424,7 @@
 
                 {{-- Modal footer --}}
                 <div
-                    class="flex items-center justify-between p-6 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
+                    class="flex items-center justify-between gap-3 p-4 sm:p-6 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900">
                     <form method="POST" :action="selected.deleteUrl"
                         @submit.prevent="if(confirm('Delete this submission? This cannot be undone.')) $el.submit()">
                         @csrf

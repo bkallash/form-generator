@@ -22,7 +22,7 @@
 
     <!-- Profile Information -->
     <div
-        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300">
         <h2 class="text-2xl font-light tracking-tight mb-3">
             Profile <strong class="font-semibold">Information</strong>
         </h2>
@@ -46,7 +46,7 @@
                     class="w-full px-4 py-3 border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 cursor-not-allowed transition-all duration-200">
             </div>
 
-            <div class="flex items-center gap-4">
+            <div class="flex flex-wrap items-center gap-4">
                 <button type="submit"
                     class="bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 px-6 py-3 text-sm font-medium border-2 border-neutral-900 dark:border-neutral-100 transition-all duration-300 hover:bg-transparent dark:hover:bg-transparent hover:text-neutral-900 dark:hover:text-neutral-100">
                     Save Changes
@@ -66,7 +66,7 @@
     @if (!auth()->user()->google_id)
         <!-- Update Password -->
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300">
             <h2 class="text-2xl font-light tracking-tight mb-3">
                 Update <strong class="font-semibold">Password</strong>
             </h2>
@@ -102,7 +102,7 @@
                     @enderror
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="flex flex-wrap items-center gap-4">
                     <button type="submit"
                         class="bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 px-6 py-3 text-sm font-medium border-2 border-neutral-900 dark:border-neutral-100 transition-all duration-300 hover:bg-transparent dark:hover:bg-transparent hover:text-neutral-900 dark:hover:text-neutral-100">
                         Update Password

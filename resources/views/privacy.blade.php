@@ -6,12 +6,12 @@
 @section('nav-actions')
     <a href="{{ route('home') }}"
         class="px-4 py-2 text-sm font-medium border border-neutral-900 dark:border-neutral-100 rounded transition-all duration-200 hover:bg-neutral-900 dark:hover:bg-neutral-100 hover:text-white dark:hover:text-neutral-900">
-        Back to Home
+        <span class="max-sm:hidden">Back to </span>Home
     </a>
 @endsection
 
 @section('content')
-    <main class="max-w-4xl mx-auto px-6 py-16">
+    <main class="max-w-4xl mx-auto px-6 py-10 sm:py-16">
         <header class="mb-12">
             <h1 class="text-4xl md:text-5xl font-light tracking-tight mb-4">Privacy Policy</h1>
             <p class="text-neutral-600 dark:text-neutral-400">Effective date: March 27, 2026</p>
