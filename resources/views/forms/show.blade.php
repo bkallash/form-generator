@@ -28,7 +28,7 @@
 
     <!-- Sync Toast Notification -->
     <div id="sync-toast"
-        class="hidden fixed bottom-6 right-6 z-9999 px-5 py-3 shadow-xl rounded text-sm text-white transition-all duration-300 transform translate-y-20 opacity-0 bg-neutral-900 dark:bg-neutral-100 dark:text-neutral-900">
+        class="hidden fixed bottom-6 right-6 max-sm:left-6 z-9999 px-5 py-3 shadow-xl rounded text-sm text-white transition-all duration-300 transform translate-y-20 opacity-0 bg-neutral-900 dark:bg-neutral-100 dark:text-neutral-900">
         Sync progress message...
     </div>
 
@@ -62,19 +62,19 @@
         </aside>
 
         <!-- Main Form Area -->
-        <main class="flex-1 py-16 px-4">
+        <main class="flex-1 min-w-0 pt-8 pb-24 sm:py-16 px-4">
             <div class="max-w-2xl mx-auto">
 
                 {{-- Form header --}}
-                <div class="mb-10 text-center">
-                    <h1 class="text-3xl font-semibold tracking-tight mb-3 text-neutral-900 dark:text-neutral-100">
+                <div class="mb-8 sm:mb-10 text-center">
+                    <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight mb-3 wrap-break-word text-neutral-900 dark:text-neutral-100">
                         {{ $form->title }}</h1>
                     @if ($form->description && $form->getPageCount() <= 1)
                         <p class="text-neutral-600 dark:text-neutral-400 text-base leading-relaxed max-w-xl mx-auto">
                             {{ $form->description }}</p>
                     @endif
                     <button id="pwa-install-btn"
-                        class="hidden mt-4 inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded transition duration-200">
+                        class="hidden mt-4 mx-auto w-fit flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded transition duration-200">
                         <svg class="w-4 h-4 text-neutral-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                             xmlns="http://www.w3.org/2000/svg">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -107,7 +107,7 @@
 
                     {{-- Step Progress Indicator (Multi-page forms only) --}}
                     @if ($form->getPageCount() > 1)
-                        <div class="mb-10" id="step-progress-wrapper">
+                        <div class="mb-8 sm:mb-10 max-sm:overflow-x-auto max-sm:py-1" id="step-progress-wrapper">
                             <div class="flex items-center justify-between relative" id="steps-container">
                                 {{-- Line bar --}}
                                 <div
@@ -127,7 +127,7 @@
                                         $isActive = $currentPageIdx === $pageIdx;
                                         $isVisible = $stepIndex !== false;
                                     @endphp
-                                    <div class="step-dot-wrapper flex flex-col items-center gap-1.5 bg-neutral-50 dark:bg-neutral-900 px-2 select-none"
+                                    <div class="step-dot-wrapper flex flex-col items-center gap-1.5 bg-neutral-50 dark:bg-neutral-900 px-1 sm:px-2 select-none"
                                         data-step-index="{{ $pageIdx }}"
                                         style="display: {{ $isVisible ? 'flex' : 'none' }}">
                                         <div
@@ -148,7 +148,7 @@
                                             @endif
                                         </div>
                                         <span
-                                            class="step-title text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300
+                                            class="step-title max-sm:hidden text-[10px] font-semibold uppercase tracking-wider transition-colors duration-300
                                         {{ $isActive ? 'text-neutral-900 dark:text-neutral-100' : 'text-neutral-400 dark:text-neutral-500' }}">
                                             {{ Str::limit($pageObj['title'] ?: 'Page ' . ($pageIdx + 1), 12) }}
                                         </span>
@@ -160,7 +160,7 @@
 
                     <form method="POST" action="{{ route('forms.submit', ['slug' => $form->slug]) }}"
                         enctype="multipart/form-data"
-                        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 shadow-sm rounded-lg space-y-6"
+                        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 shadow-sm rounded-lg space-y-6"
                         id="public-form">
                         @csrf
                         <input type="text" name="_hp_website" tabindex="-1" autocomplete="off" class="hidden"
@@ -334,12 +334,12 @@
                                                         <div class="space-y-2">
                                                             @foreach (array_filter(array_map('trim', is_array($field['options'] ?? '') ? $field['options'] ?? [] : explode("\n", $field['options'] ?? ''))) as $option)
                                                                 <label
-                                                                    class="flex items-center gap-2.5 cursor-pointer text-neutral-600 dark:text-neutral-400">
+                                                                    class="flex items-center gap-2.5 pointer-coarse:py-1.5 cursor-pointer text-neutral-600 dark:text-neutral-400">
                                                                     <input type="radio" name="{{ $field['id'] }}"
                                                                         value="{{ $option }}"
                                                                         @if ($field['required'] && !$initiallyHidden) required @endif
                                                                         @checked(old($field['id'], $progress[$field['id']] ?? '') === $option)
-                                                                        class="w-4 h-4 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:ring-offset-2 dark:focus:ring-offset-neutral-950 transition">
+                                                                        class="w-4 h-4 shrink-0 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:ring-offset-2 dark:focus:ring-offset-neutral-950 transition">
                                                                     <span
                                                                         class="text-sm font-light">{{ $option }}</span>
                                                                 </label>
@@ -370,11 +370,11 @@
                                                             @endphp
                                                             @foreach (array_filter(array_map('trim', is_array($field['options'] ?? '') ? $field['options'] ?? [] : explode("\n", $field['options'] ?? ''))) as $option)
                                                                 <label
-                                                                    class="flex items-center gap-2.5 cursor-pointer text-neutral-600 dark:text-neutral-400">
+                                                                    class="flex items-center gap-2.5 pointer-coarse:py-1.5 cursor-pointer text-neutral-600 dark:text-neutral-400">
                                                                     <input type="checkbox" name="{{ $field['id'] }}[]"
                                                                         value="{{ $option }}"
                                                                         @checked(in_array($option, (array) old($field['id'], $savedVal)))
-                                                                        class="w-4 h-4 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:ring-offset-2 dark:focus:ring-offset-neutral-950 transition">
+                                                                        class="w-4 h-4 shrink-0 rounded border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 text-neutral-900 dark:text-white focus:ring-2 focus:ring-neutral-900 dark:focus:ring-neutral-100 focus:ring-offset-2 dark:focus:ring-offset-neutral-950 transition">
                                                                     <span
                                                                         class="text-sm font-light">{{ $option }}</span>
                                                                 </label>

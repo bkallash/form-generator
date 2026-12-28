@@ -1,4 +1,5 @@
-<div class="flex h-full -m-6" x-data="{ showUnsavedModal: false }">
+{{-- Below lg only one of the three panels is shown at a time; `panel` picks it (see mobile tabs at the bottom) --}}
+<div class="flex max-lg:flex-col h-full" x-data="{ showUnsavedModal: false, panel: 'canvas' }">
 
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- UNSAVED CHANGES MODAL                                             --}}
@@ -19,7 +20,7 @@
                 <p class="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
                     You have unsaved changes. Would you like to save before leaving?
                 </p>
-                <div class="mt-6 flex items-center justify-end gap-3">
+                <div class="mt-6 flex max-sm:flex-col-reverse sm:items-center justify-end gap-3 text-center">
                     <button @click="showUnsavedModal = false"
                         class="px-4 py-2 text-sm font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors duration-150">
                         Cancel
@@ -42,8 +43,8 @@
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- LEFT PANEL — Field Palette                                        --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
-    <aside
-        class="w-80 shrink-0 bg-white dark:bg-neutral-950 border-r border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden transition-colors duration-300">
+    <aside :class="{ 'max-lg:hidden': panel !== 'add' }"
+        class="max-lg:hidden max-lg:flex-1 min-h-0 w-full lg:w-80 shrink-0 bg-white dark:bg-neutral-950 lg:border-r border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden transition-colors duration-300">
 
         {{-- Panel Switcher --}}
         <div
@@ -84,7 +85,7 @@
                     <h3 class="text-xs font-semibold uppercase tracking-widest text-neutral-500 dark:text-neutral-400">
                         Field Types
                     </h3>
-                    <p class="text-[11px] text-neutral-400 dark:text-neutral-500 mt-1">Drag or click to add</p>
+                    <p class="text-[11px] text-neutral-400 dark:text-neutral-500 mt-1"><span class="max-lg:hidden">Drag or click to add</span><span class="lg:hidden">Tap to add</span></p>
                 </div>
 
                 {{-- Field Type List --}}
@@ -99,7 +100,7 @@
                         <div class="palette-group space-y-1">
                             @foreach ($this->fieldTypes as $ft)
                                 @if ($ft['group'] === 'basic')
-                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-all duration-150 group select-none"
+                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 pointer-coarse:active:bg-neutral-100 dark:pointer-coarse:active:bg-neutral-800 transition-all duration-150 group select-none"
                                         data-type="{{ $ft['type'] }}" wire:click="addField('{{ $ft['type'] }}')">
                                         <div
                                             class="w-8 h-8 rounded flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
@@ -111,7 +112,7 @@
                                             class="text-sm font-medium text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
                                             {{ $ft['label'] }}
                                         </span>
-                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 transition-opacity duration-150 text-neutral-400"
+                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 pointer-coarse:opacity-50 transition-opacity duration-150 text-neutral-400"
                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M12 4v16m8-8H4" />
@@ -131,7 +132,7 @@
                         <div class="palette-group space-y-1">
                             @foreach ($this->fieldTypes as $ft)
                                 @if ($ft['group'] === 'choice')
-                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-all duration-150 group select-none"
+                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 pointer-coarse:active:bg-neutral-100 dark:pointer-coarse:active:bg-neutral-800 transition-all duration-150 group select-none"
                                         data-type="{{ $ft['type'] }}" wire:click="addField('{{ $ft['type'] }}')">
                                         <div
                                             class="w-8 h-8 rounded flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
@@ -143,7 +144,7 @@
                                             class="text-sm font-medium text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
                                             {{ $ft['label'] }}
                                         </span>
-                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 transition-opacity duration-150 text-neutral-400"
+                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 pointer-coarse:opacity-50 transition-opacity duration-150 text-neutral-400"
                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M12 4v16m8-8H4" />
@@ -163,7 +164,7 @@
                         <div class="palette-group space-y-1">
                             @foreach ($this->fieldTypes as $ft)
                                 @if ($ft['group'] === 'advanced')
-                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-all duration-150 group select-none"
+                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 pointer-coarse:active:bg-neutral-100 dark:pointer-coarse:active:bg-neutral-800 transition-all duration-150 group select-none"
                                         data-type="{{ $ft['type'] }}" wire:click="addField('{{ $ft['type'] }}')">
                                         <div
                                             class="w-8 h-8 rounded flex items-center justify-center bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
@@ -175,7 +176,7 @@
                                             class="text-sm font-medium text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
                                             {{ $ft['label'] }}
                                         </span>
-                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 transition-opacity duration-150 text-neutral-400"
+                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 pointer-coarse:opacity-50 transition-opacity duration-150 text-neutral-400"
                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M12 4v16m8-8H4" />
@@ -195,7 +196,7 @@
                         <div class="palette-group space-y-1">
                             @foreach ($this->fieldTypes as $ft)
                                 @if ($ft['group'] === 'layout')
-                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 transition-all duration-150 group select-none"
+                                    <div class="palette-item cursor-grab active:cursor-grabbing flex items-center gap-3 px-3 py-2.5 rounded-md border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 pointer-coarse:active:bg-neutral-100 dark:pointer-coarse:active:bg-neutral-800 transition-all duration-150 group select-none"
                                         data-type="{{ $ft['type'] }}"
                                         wire:click="addField('{{ $ft['type'] }}')">
                                         <div
@@ -208,7 +209,7 @@
                                             class="text-sm font-medium text-neutral-600 dark:text-neutral-300 group-hover:text-neutral-900 dark:group-hover:text-neutral-100 transition-colors duration-150">
                                             {{ $ft['label'] }}
                                         </span>
-                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 transition-opacity duration-150 text-neutral-400"
+                                        <svg class="w-3.5 h-3.5 ml-auto opacity-0 group-hover:opacity-50 pointer-coarse:opacity-50 transition-opacity duration-150 text-neutral-400"
                                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                                 d="M12 4v16m8-8H4" />
@@ -227,14 +228,15 @@
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- CENTER — Form Canvas                                              --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
-    <div class="flex-1 flex flex-col overflow-hidden bg-neutral-100 dark:bg-neutral-900/50"
+    <div :class="{ 'max-lg:hidden': panel !== 'canvas' }"
+        class="flex-1 min-w-0 min-h-0 flex flex-col overflow-hidden bg-neutral-100 dark:bg-neutral-900/50"
         x-on:click.self="$wire.deselectField()">
 
         {{-- Top Bar --}}
         <div
-            class="shrink-0 flex items-center justify-between px-6 py-3 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
-            <div class="flex items-center gap-3">
-                <button
+            class="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800">
+            <div class="flex flex-1 min-w-0 items-center gap-3">
+                <button aria-label="Back to forms"
                     @click="@this.isDirty ? showUnsavedModal = true : window.location.href = '{{ route('dashboard', ['view' => 'forms']) }}'"
                     class="p-2 -ml-2 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 transition-colors duration-150">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -245,15 +247,15 @@
                 <div class="h-5 w-px bg-neutral-200 dark:bg-neutral-700"></div>
                 {{-- Form-level Title Input --}}
                 <input type="text" wire:model.blur="title"
-                    class="text-sm font-semibold text-neutral-950 dark:text-neutral-50 bg-transparent border-0 border-b border-transparent focus:border-neutral-300 dark:focus:border-neutral-700 focus:ring-0 px-1 py-0.5 max-w-xs transition-colors duration-150"
+                    class="text-sm font-semibold text-neutral-950 dark:text-neutral-50 bg-transparent border-0 border-b border-transparent focus:border-neutral-300 dark:focus:border-neutral-700 focus:ring-0 px-1 py-0.5 w-full min-w-0 max-w-xs transition-colors duration-150"
                     placeholder="Form Title">
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex shrink-0 items-center gap-2">
                 {{-- Field count badge --}}
-                <span class="text-xs text-neutral-400 dark:text-neutral-500 tabular-nums">
+                <span class="max-lg:hidden text-xs text-neutral-400 dark:text-neutral-500 tabular-nums">
                     {{ count($fields) }} {{ Str::plural('field', count($fields)) }}
                 </span>
-                <div class="h-5 w-px bg-neutral-200 dark:bg-neutral-700"></div>
+                <div class="max-lg:hidden h-5 w-px bg-neutral-200 dark:bg-neutral-700"></div>
                 {{-- Save Button --}}
                 <button wire:click="saveForm" wire:loading.attr="disabled"
                     class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 border-2 border-neutral-900 dark:border-neutral-100 transition-all duration-200 hover:bg-transparent dark:hover:bg-transparent hover:text-neutral-900 dark:hover:text-neutral-100 disabled:opacity-50">
@@ -273,9 +275,9 @@
 
         {{-- Page Tabs Bar --}}
         <div
-            class="shrink-0 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-6 py-2.5 flex items-center gap-2 overflow-x-auto select-none">
+            class="shrink-0 bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-4 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto select-none">
             @foreach ($pages as $index => $page)
-                <div class="group relative flex items-center gap-1.5 px-3 py-1.5 border text-xs font-medium cursor-pointer transition-all duration-150
+                <div class="group relative max-lg:shrink-0 max-lg:whitespace-nowrap flex items-center gap-1.5 px-3 py-1.5 border text-xs font-medium cursor-pointer transition-all duration-150
                     {{ $currentPageIndex === $index
                         ? 'bg-neutral-900 border-neutral-900 text-white dark:bg-neutral-100 dark:border-neutral-100 dark:text-neutral-900 shadow-sm'
                         : 'bg-neutral-50 dark:bg-neutral-900 border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-300 dark:hover:border-neutral-700' }}"
@@ -298,7 +300,7 @@
 
                     @if (count($pages) > 1)
                         <button wire:click.stop="removePage({{ $index }})"
-                            class="opacity-0 group-hover:opacity-100 ml-1 hover:text-red-500 dark:hover:text-red-400 transition-opacity duration-100 p-0.5"
+                            class="pointer-coarse:hidden opacity-0 group-hover:opacity-100 ml-1 hover:text-red-500 dark:hover:text-red-400 transition-opacity duration-100 p-0.5"
                             title="Remove Page">
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -311,7 +313,7 @@
 
             {{-- Add page tab --}}
             <button wire:click="addPage"
-                class="flex items-center justify-center w-8 h-8 border border-dashed border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 rounded-sm text-neutral-400 hover:text-neutral-600 transition-all duration-150"
+                class="max-lg:shrink-0 flex items-center justify-center w-8 h-8 border border-dashed border-neutral-300 dark:border-neutral-700 hover:border-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900/60 rounded-sm text-neutral-400 hover:text-neutral-600 transition-all duration-150"
                 title="Add Page">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -327,17 +329,17 @@
             }, 3000)" x-show="show"
                 x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
-                class="mx-6 mt-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-sm">
+                class="mx-4 sm:mx-6 mt-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-sm">
                 Form saved successfully.
             </div>
         @endif
 
         {{-- Canvas Scroll Area --}}
-        <div class="flex-1 overflow-y-auto p-6" x-on:click.self="$wire.deselectField()">
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6" x-on:click.self="$wire.deselectField()">
             <div class="max-w-2xl mx-auto">
 
                 {{-- Page Header (Editable Title & Description) --}}
-                <div class="mb-6 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300"
+                <div class="mb-6 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300"
                     wire:key="canvas-page-header-{{ $currentPageIndex }}">
                     <input type="text" wire:model.blur="pageTitle"
                         wire:key="canvas-page-title-input-{{ $currentPageIndex }}"
@@ -360,11 +362,11 @@
                                 {{ $activeFieldIndex === $index
                                     ? 'border-neutral-900 dark:border-neutral-100 shadow-[4px_4px_0_0_rgba(0,0,0,0.1)] dark:shadow-[4px_4px_0_0_rgba(255,255,255,0.05)]'
                                     : 'border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600' }}"
-                                wire:click="selectField({{ $index }})">
+                                wire:click="selectField({{ $index }})" @click="panel = 'settings'">
 
                                 {{-- Drag Handle --}}
                                 <div
-                                    class="drag-handle absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity duration-150 bg-neutral-50 dark:bg-neutral-900/50 border-r border-neutral-200 dark:border-neutral-800">
+                                    class="drag-handle absolute left-0 top-0 bottom-0 w-8 flex items-center justify-center cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-150 bg-neutral-50 dark:bg-neutral-900/50 border-r border-neutral-200 dark:border-neutral-800">
                                     <svg class="w-4 h-4 text-neutral-400" viewBox="0 0 24 24" fill="currentColor">
                                         <circle cx="9" cy="6" r="1.5" />
                                         <circle cx="15" cy="6" r="1.5" />
@@ -376,7 +378,7 @@
                                 </div>
 
                                 {{-- Field Content Preview --}}
-                                <div class="pl-8 pr-20 py-5 px-6">
+                                <div class="pl-8 pointer-coarse:pl-12 pr-20 py-5 px-6">
                                     @include('livewire.partials.field-preview', ['field' => $field])
 
                                     @if (isset($field['conditionalLogic']) && $field['conditionalLogic'])
@@ -414,9 +416,9 @@
 
                                 {{-- Action Buttons --}}
                                 <div
-                                    class="absolute right-3 top-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                                    class="absolute right-3 pointer-coarse:right-1.5 top-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-150">
                                     <button wire:click.stop="duplicateField({{ $index }})"
-                                        class="p-1.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors duration-150"
+                                        class="p-1.5 pointer-coarse:p-2 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors duration-150"
                                         title="Duplicate">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
@@ -425,7 +427,7 @@
                                         </svg>
                                     </button>
                                     <button wire:click.stop="removeField({{ $index }})"
-                                        class="p-1.5 rounded hover:bg-red-50 dark:hover:bg-red-950/30 text-neutral-400 hover:text-red-500 transition-colors duration-150"
+                                        class="p-1.5 pointer-coarse:p-2 rounded hover:bg-red-50 dark:hover:bg-red-950/30 text-neutral-400 hover:text-red-500 transition-colors duration-150"
                                         title="Delete">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor"
                                             viewBox="0 0 24 24">
@@ -454,9 +456,11 @@
                                         d="M12 4v16m8-8H4" />
                                 </svg>
                             </div>
-                            <p class="text-neutral-500 dark:text-neutral-400 font-medium mb-1">Drop fields here</p>
+                            <p class="text-neutral-500 dark:text-neutral-400 font-medium mb-1"><span class="max-lg:hidden">Drop fields here</span><span class="lg:hidden">No fields yet</span></p>
                             <p class="text-sm text-neutral-400 dark:text-neutral-500">
-                                Drag from the left panel or click to add fields
+                                <span class="max-lg:hidden">Drag from the left panel or click to add fields</span>
+                                <button type="button" @click="panel = 'add'"
+                                    class="lg:hidden underline underline-offset-4">Add your first field</button>
                             </p>
                         </div>
                     @endforelse
@@ -469,8 +473,8 @@
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- RIGHT PANEL — Properties (Field or Page settings)                 --}}
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
-    <aside
-        class="w-80 shrink-0 bg-white dark:bg-neutral-950 border-l border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden transition-all duration-300">
+    <aside :class="{ 'max-lg:hidden': panel !== 'settings' }"
+        class="max-lg:hidden max-lg:flex-1 min-h-0 w-full lg:w-80 shrink-0 bg-white dark:bg-neutral-950 lg:border-l border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden transition-all duration-300">
 
         @if ($activeFieldIndex !== null && isset($fields[$activeFieldIndex]))
             {{-- FIELD PROPERTIES --}}
@@ -487,7 +491,7 @@
                             {{ $fields[$activeFieldIndex]['type'] ?? '' }} Field
                         </p>
                     </div>
-                    <button wire:click="deselectField"
+                    <button wire:click="deselectField" @click="panel = 'canvas'" aria-label="Close field properties"
                         class="p-1.5 rounded hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-300 transition-colors duration-150">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -634,7 +638,7 @@
 
                     {{-- Danger Zone --}}
                     <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800">
-                        <button wire:click="removeField({{ $activeFieldIndex }})"
+                        <button wire:click="removeField({{ $activeFieldIndex }})" @click="panel = 'canvas'"
                             class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-red-500 hover:text-white hover:bg-red-500 border border-red-200 dark:border-red-900/50 hover:border-red-500 rounded-sm transition-all duration-200">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -644,6 +648,7 @@
                         </button>
                     </div>
                 </div>
+            </div>
             @else
                 {{-- PAGE PROPERTIES --}}
                 <div class="flex flex-col h-full" wire:key="page-properties-panel-{{ $currentPageIndex }}">
@@ -748,7 +753,7 @@
 
                         @if (count($pages) > 1)
                             <div class="pt-4 border-t border-neutral-200 dark:border-neutral-800">
-                                <button wire:click="removePage({{ $currentPageIndex }})"
+                                <button wire:click="removePage({{ $currentPageIndex }})" @click="panel = 'canvas'"
                                     class="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-red-500 hover:text-white hover:bg-red-500 border border-red-200 dark:border-red-900/50 hover:border-red-500 rounded-sm transition-all duration-200">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -762,6 +767,19 @@
                 </div>
         @endif
     </aside>
+
+    {{-- ═══════════════════════════════════════════════════════════════════ --}}
+    {{-- MOBILE TABS — switch between the three panels below lg            --}}
+    {{-- ═══════════════════════════════════════════════════════════════════ --}}
+    <nav aria-label="Builder panels"
+        class="lg:hidden shrink-0 grid grid-cols-3 bg-white dark:bg-neutral-950 border-t border-neutral-200 dark:border-neutral-800 text-xs font-semibold uppercase tracking-wider select-none">
+        @foreach (['add' => 'Add', 'canvas' => 'Form (' . collect($pages)->sum(fn($p) => count($p['fields'] ?? [])) . ')', 'settings' => 'Settings'] as $key => $label)
+            <button type="button" @click="panel = '{{ $key }}'" :aria-current="panel === '{{ $key }}'"
+                class="py-4 -mt-px border-t-2 transition-colors duration-150"
+                :class="panel === '{{ $key }}' ? 'border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100' :
+                    'border-transparent text-neutral-400'">{{ $label }}</button>
+        @endforeach
+    </nav>
 
     {{-- ═══════════════════════════════════════════════════════════════════ --}}
     {{-- SORTABLE.JS — Drag & Drop Engine                                  --}}
@@ -804,6 +822,8 @@
                         sort: false,
                         draggable: '.palette-item',
                         ghostClass: 'opacity-30',
+                        delay: 200, // touch: long-press drags, so a swipe still scrolls
+                        delayOnTouchOnly: true,
                         animation: 150,
                     });
                     paletteInstances.push(s);
@@ -832,6 +852,8 @@
                     filter: '.empty-canvas-state',
                     preventOnFilter: false,
                     ghostClass: 'sortable-ghost',
+                    delay: 200,
+                    delayOnTouchOnly: true,
                     dragClass: 'sortable-drag',
                     animation: 200,
 

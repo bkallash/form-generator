@@ -3,10 +3,10 @@
 @section('title', 'Sign In - Form Generator')
 
 @section('content')
-    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 sm:py-12">
         <div class="w-full max-w-md">
             <!-- Title -->
-            <div class="text-center mb-12">
+            <div class="text-center mb-8 sm:mb-12">
                 <h1 class="text-4xl font-light tracking-tight mb-3">
                     Welcome <strong class="font-semibold">back</strong>
                 </h1>
@@ -20,7 +20,7 @@
 
             <!-- Form Card -->
             <div
-                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 transition-colors duration-300">
                 <form method="POST" action="{{ route('login') }}" class="space-y-6">
                     @csrf
 

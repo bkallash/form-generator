@@ -2,7 +2,7 @@
 @if (!empty($fieldStats))
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         @foreach ($fieldStats as $stat)
-            <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6">
+            <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6">
                 <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-4">
                     {{ $stat['label'] }}
                 </p>
@@ -29,7 +29,7 @@
         @endforeach
     </div>
 @elseif ($selectedFormId)
-    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 mb-6">
+    <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-6 mb-6">
         <p class="text-xs font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400 mb-2">
             Field Breakdown
         </p>

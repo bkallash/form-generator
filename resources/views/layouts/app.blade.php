@@ -56,10 +56,10 @@
     <!-- Header -->
     <header
         class="border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 transition-colors duration-300">
-        <div class="max-w-7xl mx-auto px-6 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
             <nav class="flex justify-between items-center">
-                <a href="/" class="text-lg font-semibold tracking-tight">FORM / GENERATOR</a>
-                <div class="flex items-center gap-4">
+                <a href="/" class="text-base sm:text-lg font-semibold tracking-tight whitespace-nowrap">FORM / GENERATOR</a>
+                <div class="flex items-center gap-2 sm:gap-4">
                     <!-- Dark Mode Toggle -->
                     <button id="themeToggle"
                         class="p-2 rounded border border-neutral-200 dark:border-neutral-700 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-200"

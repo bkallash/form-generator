@@ -106,6 +106,12 @@ class SubmissionController extends Controller
         ]);
     }
 
+    /** Excel runs cells starting with = + - @ as formulas; signed numbers and phone numbers are safe. */
+    private function escapeCsvFormula(mixed $value): mixed
+    {
+        return is_string($value) && preg_match('/^(?![+-][\d\s().-]*$)[=+\-@\t\r]/', $value) ? "'" . $value : $value;
+    }
+
     public function export(Request $request): StreamedResponse
     {
         $user        = $request->user();
@@ -180,7 +186,7 @@ class SubmissionController extends Controller
         return response()->streamDownload(function () use ($csvRows) {
             $handle = fopen('php://output', 'w');
             foreach ($csvRows as $row) {
-                fputcsv($handle, $row);
+                fputcsv($handle, array_map($this->escapeCsvFormula(...), $row));
             }
             fclose($handle);
         }, $filename, [

@@ -2,7 +2,7 @@
 
     <!-- Welcome Card -->
     <div
-        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 mb-6 transition-colors duration-300">
+        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 mb-6 transition-colors duration-300">
         <h2 class="text-3xl font-light tracking-tight mb-3">
             Welcome <strong class="font-semibold">back</strong>
         </h2>
@@ -10,7 +10,7 @@
             You're all set. Start building beautiful forms and collect meaningful data.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
             <!-- Create Form Card -->
             <a href="{{ route('dashboard', ['view' => 'forms']) }}" wire:navigate class="block group focus:outline-none text-left w-full">
                 <div
@@ -76,24 +76,24 @@
 
 
     <!-- Stats Section -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-6">
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 transition-colors duration-300">
             <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mb-2">Total Forms</p>
             <p class="text-3xl font-light tracking-tight">{{ $totalForms }} </p>
         </div>
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 transition-colors duration-300">
             <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mb-2">Submissions</p>
             <p class="text-3xl font-light tracking-tight">{{ $totalSubmissions }} </p>
         </div>
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 transition-colors duration-300">
             <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mb-2">This Week</p>
             <p class="text-3xl font-light tracking-tight">{{ $thisWeekSubmissions }}</p>
         </div>
         <div
-            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 transition-colors duration-300">
+            class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-6 transition-colors duration-300">
             <p class="text-sm font-medium text-neutral-600 dark:text-neutral-400 mb-2">Active Forms</p>
             <p class="text-3xl font-light tracking-tight">{{ $activeForms }}</p>
         </div>
@@ -150,7 +150,7 @@
          }"
          x-init="pollIntelligence()">
         <!-- Left Column: AI Alerts Feed -->
-        <div class="lg:col-span-2 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300 flex flex-col justify-between">
+        <div class="lg:col-span-2 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300 flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between mb-6">
                     <h3 class="text-xl font-light tracking-tight">
@@ -231,7 +231,7 @@
                                      <div class="flex-1 min-w-0">
                                          <div class="flex items-center justify-between gap-4">
                                              <p class="text-xs font-semibold uppercase tracking-wider opacity-90" x-text="alert.title"></p>
-                                             <span class="text-[10px] opacity-60 font-mono">AI Intelligence Alert</span>
+                                             <span class="max-sm:hidden text-[10px] opacity-60 font-mono">AI Intelligence Alert</span>
                                          </div>
                                          <p class="text-sm mt-1 leading-relaxed font-light" x-text="alert.message"></p>
                                      </div>
@@ -267,7 +267,7 @@
         </div>
 
         <!-- Right Column: Form Health -->
-        <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
+        <div class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-5 sm:p-8 transition-colors duration-300">
             <div class="flex items-center justify-between mb-6">
                 <h3 class="text-xl font-light tracking-tight">
                     Form <strong class="font-semibold">Health</strong>
@@ -310,9 +310,9 @@
                                         {{ $formHealth['title'] }}
                                     </h4>
                                     @if ($formHealth['is_active'])
-                                        <span class="inline-flex w-2 h-2 rounded-full bg-emerald-500" title="Active"></span>
+                                        <span class="inline-flex w-2 h-2 shrink-0 rounded-full bg-emerald-500" title="Active"></span>
                                     @else
-                                        <span class="inline-flex w-2 h-2 rounded-full bg-neutral-300 dark:bg-neutral-700" title="Inactive"></span>
+                                        <span class="inline-flex w-2 h-2 shrink-0 rounded-full bg-neutral-300 dark:bg-neutral-700" title="Inactive"></span>
                                     @endif
                                 </div>
                                 <div class="mt-4 flex items-center justify-between text-xs font-light text-neutral-500 dark:text-neutral-400">

@@ -3,10 +3,10 @@
 @section('title', 'Verify Email - Form Generator')
 
 @section('content')
-    <div class="min-h-screen flex items-center justify-center px-6 py-12">
+    <div class="min-h-screen flex items-center justify-center px-4 sm:px-6 py-10 sm:py-12">
         <div class="w-full max-w-md">
             <!-- Title -->
-            <div class="text-center mb-12">
+            <div class="text-center mb-8 sm:mb-12">
                 <!-- Email Icon -->
                 <div
                     class="inline-flex items-center justify-center w-16 h-16 border-2 border-neutral-900 dark:border-neutral-100 rounded-full mb-6 transition-colors duration-300">
@@ -30,7 +30,7 @@
 
             <!-- Email Info Card -->
             <div
-                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 mb-6 transition-colors duration-300">
+                class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-6 sm:p-8 mb-6 transition-colors duration-300">
                 <div class="flex items-start space-x-3 mb-6">
                     <svg class="w-5 h-5 text-neutral-600 dark:text-neutral-400 mt-0.5 flex-shrink-0" fill="none"
                         stroke="currentColor" viewBox="0 0 24 24">
@@ -75,7 +75,7 @@
             <!-- Support Link -->
             <div class="text-center">
                 <p class="text-sm text-neutral-600 dark:text-neutral-400 font-light">
-                    Need help? <a href="#" class="font-medium hover:underline transition">Contact support</a>
+                    Need help? <a href="mailto:support@formgenerator.me" class="font-medium hover:underline transition">Contact support</a>
                 </p>
             </div>
         </div>

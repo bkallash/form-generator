@@ -1,8 +1,8 @@
 {{-- Forms View --}}
 <div>
     <div
-        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-8 transition-colors duration-300">
-        <div class="flex items-center justify-between mb-6">
+        class="bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 p-4 sm:p-8 transition-colors duration-300">
+        <div class="flex items-center justify-between gap-4 mb-6">
             <h3 class="text-xl font-light tracking-tight">
                 Your <strong class="font-semibold">Forms</strong>
             </h3>
@@ -33,40 +33,45 @@
                     <thead class="bg-neutral-50 dark:bg-neutral-900">
                         <tr>
                             <th
-                                class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                class="px-3 sm:px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
                                 Title</th>
                             <th
-                                class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                class="px-3 sm:px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
                                 Status</th>
                             <th
-                                class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                class="hidden md:table-cell px-3 sm:px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
                                 Submissions</th>
                             <th
-                                class="px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
+                                class="hidden md:table-cell px-3 sm:px-4 py-3 text-left text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider">
                                 Created</th>
                             <th
-                                class="px-4 py-3 text-right text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider w-10">
+                                class="px-3 sm:px-4 py-3 text-right text-xs font-medium text-neutral-600 dark:text-neutral-400 uppercase tracking-wider w-10">
                             </th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-neutral-200 dark:divide-neutral-800">
                         @foreach ($forms as $form)
                             <tr class="hover:bg-neutral-50 dark:hover:bg-neutral-900/50 transition-colors duration-200">
-                                <td class="px-4 py-4 text-sm font-medium text-neutral-900 dark:text-neutral-100">
-                                    {{ $form->title }}</td>
-                                <td class="px-4 py-4 text-sm">
+                                <td class="px-3 sm:px-4 py-4 text-sm font-medium text-neutral-900 dark:text-neutral-100">
+                                    <span class="wrap-anywhere">{{ $form->title }}</span>
+                                    <span class="md:hidden block mt-1 text-xs font-normal text-neutral-500 dark:text-neutral-400">
+                                        {{ $form->submissions_count }} {{ Str::plural('submission', $form->submissions_count) }}
+                                        &middot; {{ $form->created_at->format('M d, Y') }}
+                                    </span>
+                                </td>
+                                <td class="px-3 sm:px-4 py-4 text-sm">
                                     <span
                                         class="inline-flex items-center px-2.5 py-0.5 border text-xs font-medium {{ $form->is_active ? 'border-neutral-900 dark:border-neutral-100 text-neutral-900 dark:text-neutral-100' : 'border-neutral-300 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400' }}">
                                         {{ $form->is_active ? 'Active' : 'Inactive' }}
                                     </span>
                                 </td>
-                                <td class="px-4 py-4 text-sm text-neutral-600 dark:text-neutral-400">
+                                <td class="hidden md:table-cell px-4 py-4 text-sm text-neutral-600 dark:text-neutral-400">
                                     {{ $form->submissions_count }}</td>
-                                <td class="px-4 py-4 text-sm text-neutral-600 dark:text-neutral-400">
+                                <td class="hidden md:table-cell px-4 py-4 text-sm text-neutral-600 dark:text-neutral-400">
                                     {{ $form->created_at->format('M d, Y') }}</td>
 
                                 {{-- Actions --}}
-                                <td class="px-4 py-4 text-right">
+                                <td class="px-3 sm:px-4 py-4 text-right">
                                     <div class="inline-flex items-center gap-1.5">
 
                                         {{-- Share button --}}
@@ -112,13 +117,14 @@
                                         </div>
 
                                         {{-- Three-dot menu --}}
-                                        <div x-data="{ open: false, top: 0, right: 0 }" @click.outside="open = false">
+                                        <div x-data="{ open: false, top: 0, right: 0 }" @click.outside="open = false"
+                                            @scroll.window.capture="open = false">
 
                                             {{-- Trigger --}}
                                             <button
                                                 @click="
                                                     const r = $el.getBoundingClientRect();
-                                                    top   = r.bottom + 4;
+                                                    top   = Math.min(r.bottom + 4, window.innerHeight - 150);
                                                     right = window.innerWidth - r.right;
                                                     open  = !open;
                                                 "
